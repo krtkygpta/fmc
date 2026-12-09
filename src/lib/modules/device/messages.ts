@@ -74,6 +74,8 @@ const en = {
     `this face has a widget of type ${type}, which no supported watch knows — it can restart a watch in a loop. Nothing was sent to the watch.`,
   widgetUnsupported: (type: string) =>
     `this face has a Watch 3 Pro widget (type ${type}) that this watch's firmware can't draw — the watch would restart in a loop. Nothing was sent to the watch.`,
+  a8TooHeavy: (need: string, max: string) =>
+    `this face has A8 images (cf 14), and converted for a Watch Pro 2 a screen needs ${need} MB, over the ${max} MB tested there — the watch could restart in a loop. Nothing was sent to the watch.`,
   a8Untested:
     "this face has A8 images (cf 14), which haven't been tested on a Watch Pro 2. Open it in the editor, use Export for Watch Pro 2 and install the exported file. Nothing was sent to the watch.",
   etc2OverTested: (need: string, max: string) =>
@@ -93,8 +95,7 @@ const en = {
   boardVsWatch: (img: string, name: string, device: string, board: string) =>
     `the image is built for board "${img}", but “${name}” is a ${device} (board "${board}")`,
   stockOnlyPro3: (name: string) => `this way out is for a CMF Watch 3 Pro, not ${name}`,
-  otaOnly: (device: string, name: string) =>
-    `firmware updates are for the ${device} only, this is “${name}”`,
+  loaderModel: (watch: string) => `it's an App Loader for another watch, not the ${watch}`,
   // apps (the App Loader stub)
   stubReply: "unexpected stub reply",
   appRunning: (name: string) => `${name} is running on the watch — leave it and try again`,
@@ -120,6 +121,7 @@ const en = {
     "unknown ABI": "unknown ABI",
     "too big for its slot": "too big for its slot",
     "truncated or padded": "truncated or padded",
+    "broken widget icon trailer": "broken widget icon trailer",
     "body checksum": "body checksum",
     "unknown kind": "unknown kind",
   } as Record<string, string>,
@@ -187,6 +189,8 @@ export const bt = dict(en, {
       `в этом циферблате виджет типа ${type}, его не знают ни одни поддерживаемые часы — от него часы могут зациклиться на перезагрузке. На часы ничего не отправлено.`,
     widgetUnsupported: (type) =>
       `в этом циферблате виджет Watch 3 Pro (тип ${type}), который прошивка этих часов не умеет рисовать — часы зациклятся на перезагрузке. На часы ничего не отправлено.`,
+    a8TooHeavy: (need, max) =>
+      `в этом циферблате изображения A8 (cf 14), и после перевода для Watch Pro 2 экрану нужно ${need} МБ, а проверено только до ${max} МБ — часы могут зациклиться на перезагрузке. На часы ничего не отправлено.`,
     a8Untested:
       "в этом циферблате изображения A8 (cf 14), их работа на Watch Pro 2 не проверена. Откройте его в редакторе, выберите «Экспорт для Watch Pro 2» и установите полученный файл. На часы ничего не отправлено.",
     etc2OverTested: (need, max) =>
@@ -206,7 +210,7 @@ export const bt = dict(en, {
     boardVsWatch: (img, name, device, board) =>
       `образ собран для платы "${img}", а «${name}» — это ${device} (плата "${board}")`,
     stockOnlyPro3: (name) => `это средство только для CMF Watch 3 Pro, а это ${name}`,
-    otaOnly: (device, name) => `обновления прошивки только для ${device}, а это «${name}»`,
+    loaderModel: (watch) => `это App Loader для другой модели часов, не для ${watch}`,
     stubReply: "неожиданный ответ App Loader",
     appRunning: (name) => `${name} запущено на часах — выйдите из него и попробуйте снова`,
     refusedCmd: (cmd, why) => `часы отклонили ${cmd}: ${why}`,
@@ -231,6 +235,7 @@ export const bt = dict(en, {
       "unknown ABI": "неизвестный ABI",
       "too big for its slot": "не помещается в слот",
       "truncated or padded": "файл обрезан или дополнен",
+      "broken widget icon trailer": "повреждён блок иконок виджета",
       "body checksum": "контрольная сумма данных",
       "unknown kind": "неизвестный тип",
     },
@@ -296,6 +301,8 @@ export const bt = dict(en, {
       `у цьому циферблаті віджет типу ${type}, його не знає жоден підтримуваний годинник — через нього годинник може циклічно перезавантажуватися. На годинник нічого не надіслано.`,
     widgetUnsupported: (type) =>
       `у цьому циферблаті віджет Watch 3 Pro (тип ${type}), який прошивка цього годинника не вміє малювати — годинник циклічно перезавантажуватиметься. На годинник нічого не надіслано.`,
+    a8TooHeavy: (need, max) =>
+      `у цьому циферблаті зображення A8 (cf 14), і після переведення для Watch Pro 2 екрану потрібно ${need} МБ, а перевірено лише до ${max} МБ — годинник може циклічно перезавантажуватися. На годинник нічого не надіслано.`,
     a8Untested:
       "у цьому циферблаті зображення A8 (cf 14), їхню роботу на Watch Pro 2 не перевірено. Відкрийте його в редакторі, виберіть «Експорт для Watch Pro 2» і встановіть отриманий файл. На годинник нічого не надіслано.",
     etc2OverTested: (need, max) =>
@@ -315,7 +322,7 @@ export const bt = dict(en, {
     boardVsWatch: (img, name, device, board) =>
       `образ зібрано для плати "${img}", а «${name}» — це ${device} (плата "${board}")`,
     stockOnlyPro3: (name) => `цей спосіб лише для CMF Watch 3 Pro, а це ${name}`,
-    otaOnly: (device, name) => `оновлення прошивки лише для ${device}, а це «${name}»`,
+    loaderModel: (watch) => `це App Loader для іншої моделі годинника, не для ${watch}`,
     stubReply: "неочікувана відповідь App Loader",
     appRunning: (name) => `${name} запущено на годиннику — вийдіть із нього й спробуйте знову`,
     refusedCmd: (cmd, why) => `годинник відхилив ${cmd}: ${why}`,
@@ -340,6 +347,7 @@ export const bt = dict(en, {
       "unknown ABI": "невідомий ABI",
       "too big for its slot": "не вміщується в слот",
       "truncated or padded": "файл обрізано або доповнено",
+      "broken widget icon trailer": "пошкоджено блок іконок віджета",
       "body checksum": "контрольна сума даних",
       "unknown kind": "невідомий тип",
     },
@@ -405,6 +413,8 @@ export const bt = dict(en, {
       `esta esfera tiene un widget de tipo ${type} que ningún reloj compatible conoce — puede dejar el reloj reiniciándose en bucle. No se envió nada al reloj.`,
     widgetUnsupported: (type) =>
       `esta esfera tiene un widget del Watch 3 Pro (tipo ${type}) que el firmware de este reloj no sabe dibujar — el reloj se reiniciaría en bucle. No se envió nada al reloj.`,
+    a8TooHeavy: (need, max) =>
+      `esta esfera tiene imágenes A8 (cf 14) y, convertidas para un Watch Pro 2, una pantalla necesita ${need} MB, más de los ${max} MB probados allí — el reloj podría reiniciarse en bucle. No se envió nada al reloj.`,
     a8Untested:
       "esta esfera tiene imágenes A8 (cf 14), que no se han probado en un Watch Pro 2. Ábrela en el editor, usa «Exportar para Watch Pro 2» e instala el archivo exportado. No se envió nada al reloj.",
     etc2OverTested: (need, max) =>
@@ -425,8 +435,7 @@ export const bt = dict(en, {
     boardVsWatch: (img, name, device, board) =>
       `la imagen está hecha para la placa "${img}", pero «${name}» es un ${device} (placa "${board}")`,
     stockOnlyPro3: (name) => `esta salida es solo para el CMF Watch 3 Pro, no para ${name}`,
-    otaOnly: (device, name) =>
-      `las actualizaciones de firmware son solo para el ${device}, este es «${name}»`,
+    loaderModel: (watch) => `es un App Loader para otro modelo de reloj, no para el ${watch}`,
     stubReply: "respuesta inesperada del App Loader",
     appRunning: (name) => `${name} está abierta en el reloj — sal de ella y reintenta`,
     refusedCmd: (cmd, why) => `el reloj rechazó ${cmd}: ${why}`,
@@ -451,6 +460,7 @@ export const bt = dict(en, {
       "unknown ABI": "ABI desconocida",
       "too big for its slot": "demasiado grande para su espacio",
       "truncated or padded": "archivo truncado o con relleno",
+      "broken widget icon trailer": "bloque de iconos del widget dañado",
       "body checksum": "suma de comprobación de los datos",
       "unknown kind": "tipo desconocido",
     },
@@ -516,6 +526,8 @@ export const bt = dict(en, {
       `इस फ़ेस में टाइप ${type} का विजेट है, जिसे कोई समर्थित घड़ी नहीं पहचानती — इससे घड़ी बार-बार रीस्टार्ट हो सकती है। घड़ी पर कुछ नहीं भेजा गया।`,
     widgetUnsupported: (type) =>
       `इस फ़ेस में Watch 3 Pro का विजेट (टाइप ${type}) है, जिसे इस घड़ी का फ़र्मवेयर नहीं दिखा सकता — घड़ी बार-बार रीस्टार्ट होती रहेगी। घड़ी पर कुछ नहीं भेजा गया।`,
+    a8TooHeavy: (need, max) =>
+      `इस फ़ेस में A8 इमेज (cf 14) हैं, और Watch Pro 2 के लिए बदलने पर स्क्रीन को ${need} MB चाहिए, जो वहाँ जाँची गई ${max} MB सीमा से ज़्यादा है — घड़ी बार-बार रीस्टार्ट हो सकती है। घड़ी पर कुछ नहीं भेजा गया।`,
     a8Untested:
       "इस फ़ेस में A8 इमेज (cf 14) हैं, जिन्हें Watch Pro 2 पर जाँचा नहीं गया है। इसे एडिटर में खोलें, “Watch Pro 2 के लिए एक्सपोर्ट” चुनें और एक्सपोर्ट की गई फ़ाइल इंस्टॉल करें। घड़ी पर कुछ नहीं भेजा गया।",
     etc2OverTested: (need, max) =>
@@ -535,7 +547,7 @@ export const bt = dict(en, {
     boardVsWatch: (img, name, device, board) =>
       `इमेज बोर्ड "${img}" के लिए बनी है, पर “${name}” एक ${device} (बोर्ड "${board}") है`,
     stockOnlyPro3: (name) => `यह तरीका सिर्फ़ CMF Watch 3 Pro के लिए है, ${name} के लिए नहीं`,
-    otaOnly: (device, name) => `फ़र्मवेयर अपडेट सिर्फ़ ${device} के लिए हैं, यह “${name}” है`,
+    loaderModel: (watch) => `यह किसी दूसरे घड़ी मॉडल का App Loader है, ${watch} का नहीं`,
     stubReply: "App Loader से अनपेक्षित जवाब",
     appRunning: (name) => `${name} घड़ी पर चल रहा है — उससे बाहर निकलें और फिर कोशिश करें`,
     refusedCmd: (cmd, why) => `घड़ी ने ${cmd} अस्वीकार किया: ${why}`,
@@ -558,6 +570,7 @@ export const bt = dict(en, {
       "unknown ABI": "अज्ञात ABI",
       "too big for its slot": "स्लॉट के लिए बहुत बड़ा",
       "truncated or padded": "फ़ाइल अधूरी या बढ़ी हुई",
+      "broken widget icon trailer": "विजेट आइकन ब्लॉक खराब है",
       "body checksum": "डेटा चेकसम",
       "unknown kind": "अज्ञात प्रकार",
     },
@@ -631,6 +644,10 @@ const RULES: Rule[] = [
   ],
   [/^this face has a widget of type (\d+), /, (w, m) => w.widgetUnknown(m[1])],
   [/^this face has a Watch 3 Pro widget \(type (\d+)\)/, (w, m) => w.widgetUnsupported(m[1])],
+  [
+    /^this face has A8 images \(cf 14\), and converted for a Watch Pro 2 a screen needs ([\d.]+) MB, over the ([\d.]+) MB/,
+    (w, m) => w.a8TooHeavy(m[1], m[2]),
+  ],
   lit("a8Untested"),
   [
     /^this face's ETC2 images need ([\d.]+) MB unpacked on a Watch Pro 2, over the ([\d.]+) MB/,
@@ -655,7 +672,6 @@ const RULES: Rule[] = [
     (w, m) => w.boardVsWatch(m[1], m[2], m[3], m[4]),
   ],
   [/^this way out is for a CMF Watch 3 Pro, not (.+)$/, (w, m) => w.stockOnlyPro3(m[1])],
-  [/^firmware updates are for the (.+) only, this is “(.+)”$/, (w, m) => w.otaOnly(m[1], m[2])],
   lit("stubReply"),
   [/^(.+) is running on the watch — /, (w, m) => w.appRunning(m[1])],
   [/^the watch refused (\S+): (.+)$/, (w, m) => w.refusedCmd(m[1], why(w, m[2]))],
@@ -663,6 +679,10 @@ const RULES: Rule[] = [
   [
     /^can't install this package: it needs app ABI (\S+), the watch's App Loader takes up to (\S+)$/,
     (w, m) => w.cantInstall(w.needsAbi(m[1], m[2])),
+  ],
+  [
+    /^can't install this package: it's an App Loader for another watch, not the (.+)$/,
+    (w, m) => w.cantInstall(w.loaderModel(m[1])),
   ],
   [/^can't install this package: (.+)$/, (w, m) => w.cantInstall(why(w, m[1]))],
   [/^all (\d+) app slots are taken/, (w, m) => w.appSlotsTaken(m[1])],

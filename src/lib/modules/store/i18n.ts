@@ -19,6 +19,7 @@ export const t = dict(
     version: "Version",
     downloads: "Downloads",
     details: "Details",
+    whatsNew: "What's new",
     source: "Source",
     draft: "Draft",
     updated: (date: string) => `Updated ${date}`,
@@ -28,6 +29,10 @@ export const t = dict(
     loaderNoteTitle: "Apps need the patched firmware",
     loaderNoteDesc: "Set up once, then add and remove apps over Bluetooth",
     noApps: "No apps yet. The first ones are on their way.",
+    nameAZ: "Name A–Z",
+    searchApps: "Search apps",
+    noMatchingApps: "No matching apps.",
+    clearFilters: "Clear filters",
     makeApp: "Make your own app",
     makeAppDesc: "Write it in Rust and open a pull request. Once it’s merged, it shows up here.",
     // app page
@@ -76,7 +81,7 @@ export const t = dict(
     firmwareTitle: (name: string | undefined, device: string) =>
       `${name ?? "Firmware"} — firmware for the ${device}`,
     onlyFor: (device: string) =>
-      `Only for the ${device}. FMC installs firmware on a Watch Pro 2 only, so this one is a download — and flashing it onto a Watch Pro 2 can brick it.`,
+      `Only for the ${device}. FMC can't install firmware on that watch, so this one is a download — and flashing it onto another watch can brick it.`,
     wrongWatch: (name: string, device: string) =>
       `The connected watch is “${name}”, and this firmware is for the ${device}. It can't be installed on this watch from here — download only.`,
     unnamed: "unnamed",
@@ -161,6 +166,7 @@ export const t = dict(
       version: "Версия",
       downloads: "Загрузки",
       details: "Подробнее",
+      whatsNew: "Что нового",
       source: "Исходники",
       draft: "Черновик",
       updated: (date) => `Обновлено ${date}`,
@@ -169,6 +175,10 @@ export const t = dict(
       loaderNoteTitle: "Приложениям нужна пропатченная прошивка",
       loaderNoteDesc: "Один раз настроить, дальше ставить и удалять приложения по Bluetooth",
       noApps: "Приложений пока нет. Первые уже на подходе.",
+      nameAZ: "Название А–Я",
+      searchApps: "Поиск приложений",
+      noMatchingApps: "Приложения не найдены.",
+      clearFilters: "Сбросить фильтры",
       makeApp: "Сделать своё приложение",
       makeAppDesc:
         "Напишите его на Rust и откройте pull request. После слияния оно появится здесь.",
@@ -217,7 +227,7 @@ export const t = dict(
       tested: { hardware: "Проверено на часах", emulator: "Только эмулятор" },
       firmwareTitle: (name, device) => `${name ?? "Прошивка"} — прошивка для ${device}`,
       onlyFor: (device) =>
-        `Только для ${device}. FMC устанавливает прошивку только на Watch Pro 2, поэтому эту можно лишь скачать — а если прошить её на Watch Pro 2, часы могут превратиться в кирпич.`,
+        `Только для ${device}. FMC не умеет ставить прошивку на эти часы, поэтому эту можно лишь скачать — а если прошить её на другие часы, они могут превратиться в кирпич.`,
       wrongWatch: (name, device) =>
         `Подключены часы «${name}», а эта прошивка для ${device}. Отсюда её на эти часы не установить — только скачать.`,
       unnamed: "без имени",
@@ -300,6 +310,7 @@ export const t = dict(
       version: "Версія",
       downloads: "Завантаження",
       details: "Докладніше",
+      whatsNew: "Що нового",
       source: "Код",
       draft: "Чернетка",
       updated: (date) => `Оновлено ${date}`,
@@ -308,6 +319,10 @@ export const t = dict(
       loaderNoteTitle: "Застосункам потрібна пропатчена прошивка",
       loaderNoteDesc: "Налаштуйте один раз, далі додавайте й видаляйте застосунки через Bluetooth",
       noApps: "Застосунків ще немає. Перші вже на підході.",
+      nameAZ: "Назва А–Я",
+      searchApps: "Пошук застосунків",
+      noMatchingApps: "Застосунків не знайдено.",
+      clearFilters: "Скинути фільтри",
       makeApp: "Створити свій застосунок",
       makeAppDesc:
         "Напишіть його на Rust і відкрийте pull request. Після злиття він з'явиться тут.",
@@ -356,7 +371,7 @@ export const t = dict(
       tested: { hardware: "Перевірено на годиннику", emulator: "Лише емулятор" },
       firmwareTitle: (name, device) => `${name ?? "Прошивка"} — прошивка для ${device}`,
       onlyFor: (device) =>
-        `Лише для ${device}. FMC встановлює прошивку лише на Watch Pro 2, тож цю можна тільки завантажити — а якщо прошити нею Watch Pro 2, годинник може перетворитися на цеглину.`,
+        `Лише для ${device}. FMC не вміє встановлювати прошивку на цей годинник, тож цю можна тільки завантажити — а якщо прошити нею інший годинник, він може перетворитися на цеглину.`,
       wrongWatch: (name, device) =>
         `Під'єднано годинник «${name}», а ця прошивка для ${device}. Звідси її на цей годинник не встановити — лише завантажити.`,
       unnamed: "без назви",
@@ -439,6 +454,7 @@ export const t = dict(
       version: "Versión",
       downloads: "Descargas",
       details: "Detalles",
+      whatsNew: "Novedades",
       source: "Código",
       draft: "Borrador",
       updated: (date) => `Actualizado el ${date}`,
@@ -447,6 +463,10 @@ export const t = dict(
       loaderNoteTitle: "Las apps necesitan el firmware parcheado",
       loaderNoteDesc: "Se configura una vez; luego añade y quita apps por Bluetooth",
       noApps: "Aún no hay apps. Las primeras están en camino.",
+      nameAZ: "Nombre A–Z",
+      searchApps: "Buscar apps",
+      noMatchingApps: "No hay apps que coincidan.",
+      clearFilters: "Borrar filtros",
       makeApp: "Crea tu propia app",
       makeAppDesc: "Escríbela en Rust y abre un pull request. Cuando se fusione, aparecerá aquí.",
       appTitle: (name) => `${name ?? "App"} — app para el CMF Watch Pro 2`,
@@ -494,7 +514,7 @@ export const t = dict(
       tested: { hardware: "Probado en un reloj", emulator: "Solo emulador" },
       firmwareTitle: (name, device) => `${name ?? "Firmware"} — firmware para el ${device}`,
       onlyFor: (device) =>
-        `Solo para el ${device}. FMC solo instala firmware en un Watch Pro 2, así que este es solo para descargar, y flashearlo en un Watch Pro 2 puede dejarlo inservible.`,
+        `Solo para el ${device}. FMC no puede instalar firmware en ese reloj, así que este es solo para descargar, y flashearlo en otro reloj puede dejarlo inservible.`,
       wrongWatch: (name, device) =>
         `El reloj conectado es “${name}” y este firmware es para el ${device}. No se puede instalar en este reloj desde aquí, solo descargar.`,
       unnamed: "sin nombre",
@@ -576,6 +596,7 @@ export const t = dict(
       version: "वर्शन",
       downloads: "डाउनलोड",
       details: "विवरण",
+      whatsNew: "नया क्या है",
       source: "सोर्स",
       draft: "ड्राफ़्ट",
       updated: (date) => `${date} को अपडेट हुआ`,
@@ -584,6 +605,10 @@ export const t = dict(
       loaderNoteTitle: "ऐप्स के लिए पैच्ड फ़र्मवेयर चाहिए",
       loaderNoteDesc: "एक बार सेट करें, फिर ब्लूटूथ से ऐप्स जोड़ें और हटाएं",
       noApps: "अभी कोई ऐप नहीं है। पहले ऐप्स आने वाले हैं।",
+      nameAZ: "नाम A–Z",
+      searchApps: "ऐप्स खोजें",
+      noMatchingApps: "कोई मेल खाने वाला ऐप नहीं मिला।",
+      clearFilters: "फ़िल्टर हटाएँ",
       makeApp: "अपना ऐप बनाएं",
       makeAppDesc: "इसे Rust में लिखें और pull request खोलें। मर्ज होते ही यह यहां दिखेगा।",
       appTitle: (name) => `${name ?? "ऐप"} — CMF Watch Pro 2 के लिए ऐप`,
@@ -630,7 +655,7 @@ export const t = dict(
       tested: { hardware: "घड़ी पर टेस्ट किया", emulator: "सिर्फ़ एमुलेटर" },
       firmwareTitle: (name, device) => `${name ?? "फ़र्मवेयर"} — ${device} के लिए फ़र्मवेयर`,
       onlyFor: (device) =>
-        `सिर्फ़ ${device} के लिए। FMC फ़र्मवेयर सिर्फ़ Watch Pro 2 पर इंस्टॉल करता है, इसलिए इसे सिर्फ़ डाउनलोड किया जा सकता है — और इसे Watch Pro 2 पर फ़्लैश करने से घड़ी हमेशा के लिए खराब हो सकती है।`,
+        `सिर्फ़ ${device} के लिए। FMC उस घड़ी पर फ़र्मवेयर इंस्टॉल नहीं कर सकता, इसलिए इसे सिर्फ़ डाउनलोड किया जा सकता है — और इसे किसी दूसरी घड़ी पर फ़्लैश करने से वह हमेशा के लिए खराब हो सकती है।`,
       wrongWatch: (name, device) =>
         `कनेक्टेड घड़ी “${name}” है, और यह फ़र्मवेयर ${device} के लिए है। इसे यहां से इस घड़ी पर इंस्टॉल नहीं किया जा सकता — सिर्फ़ डाउनलोड।`,
       unnamed: "बिना नाम",

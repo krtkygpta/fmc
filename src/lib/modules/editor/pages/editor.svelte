@@ -53,6 +53,7 @@
   import TreePanel from "../components/TreePanel.svelte";
   import PropsPanel from "../components/PropsPanel.svelte";
   import SimPanel from "../components/SimPanel.svelte";
+  import AnimationPanel from "../components/AnimationPanel.svelte";
   import ShortcutsDialog from "../components/ShortcutsDialog.svelte";
   import { t } from "../i18n";
   import { t as deviceT } from "$lib/modules/device/i18n";
@@ -65,6 +66,7 @@
     flashRequested,
     $flashing: flashing,
     $fitNote: fitNote,
+    $convertNote: convertNote,
   } = bleModel;
   const {
     $openedWf: openedWf,
@@ -151,7 +153,7 @@
   let dirInput = $state<HTMLInputElement>();
   let binsInput = $state<HTMLInputElement>();
 
-  let mobilePanel = $state<"tree" | "props" | "sim" | null>(null); // drawer on mobile
+  let mobilePanel = $state<"tree" | "props" | "anim" | "sim" | null>(null); // drawer on mobile
   let helpOpen = $state(false); // the `?` overlay
   let hits: LayerHit[] = [];
 
@@ -539,6 +541,7 @@
   ]);
   const panelItems = $derived([
     { value: "props", label: $t.properties },
+    { value: "anim", label: $t.animTab, disabled: !$doc },
     { value: "sim", label: $t.simulator, disabled: !$doc },
   ]);
   const mobileTitle = $derived(
@@ -546,9 +549,11 @@
       ? $t.tree
       : mobilePanel === "props"
         ? $t.properties
-        : mobilePanel === "sim"
-          ? $t.simulator
-          : undefined,
+        : mobilePanel === "anim"
+          ? $t.animTab
+          : mobilePanel === "sim"
+            ? $t.simulator
+            : undefined,
   );
 </script>
 
@@ -724,6 +729,8 @@
     </p>
   {:else if $fitNote}
     <p class="statusbar type-caption">{$deviceT.fitNote($fitNote)}</p>
+  {:else if $convertNote}
+    <p class="statusbar type-caption">{$deviceT.convertNote($convertNote)}</p>
   {/if}
 
   <div class="layout">
@@ -856,12 +863,14 @@
           full
           items={panelItems}
           value={$rightPanel}
-          onChange={(v) => rightPanelSet(v as "props" | "sim")}
+          onChange={(v) => rightPanelSet(v as "props" | "anim" | "sim")}
         />
       </div>
       <div class="panel-body">
         {#if $rightPanel === "sim"}
           <SimPanel />
+        {:else if $rightPanel === "anim"}
+          <AnimationPanel />
         {:else}
           <PropsPanel />
         {/if}
@@ -871,11 +880,11 @@
     {#if $doc}
       <!-- the three panels, as one floating pill over the canvas: each opens its sheet -->
       <div class="mobile-actions">
-        {#each [["tree", "account_tree", $t.tree], ["props", "tune", $t.propsShort], ["sim", "play_arrow", $t.simShort]] as [id, icon, label] (id)}
+        {#each [["tree", "account_tree", $t.tree], ["props", "tune", $t.propsShort], ["anim", "wb_twilight", $t.animTab], ["sim", "play_arrow", $t.simShort]] as [id, icon, label] (id)}
           <button
             type="button"
             class="panel-btn type-label"
-            onclick={() => (mobilePanel = id as "tree" | "props" | "sim")}
+            onclick={() => (mobilePanel = id as "tree" | "props" | "anim" | "sim")}
           >
             <Icon name={icon} size={20} />
             {label}
@@ -915,6 +924,8 @@
       <TreePanel />
     {:else if mobilePanel === "props"}
       <PropsPanel />
+    {:else if mobilePanel === "anim"}
+      <AnimationPanel />
     {:else if mobilePanel === "sim"}
       <SimPanel />
     {/if}
